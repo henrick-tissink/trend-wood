@@ -95,12 +95,14 @@ export async function PortfolioPage({ locale }: Props) {
           <Container>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
               {projects.map((project, i) => (
-                <FadeIn key={project.slug} delay={i * 0.08}>
+                <FadeIn
+                  key={project.slug}
+                  delay={i * 0.08}
+                  className={project.featured ? 'md:col-span-2' : undefined}
+                >
                   <NextLink
                     href={`${localePrefix}${portfolioPath}/${project.slug}`}
-                    className={`group block ${
-                      project.featured ? 'md:col-span-2' : ''
-                    }`}
+                    className="group block"
                   >
                     <div
                       className={`relative overflow-hidden bg-border ${
@@ -132,29 +134,33 @@ export async function PortfolioPage({ locale }: Props) {
                           </div>
                         </div>
 
-                        <div className="translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-medium ease-smooth">
+                        {/* Decorative hover caption; the real heading sits below the image */}
+                        <div
+                          aria-hidden="true"
+                          className="translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-medium ease-smooth"
+                        >
                           <p className="text-small text-cream/70 mb-2">
                             {project.woodType[locale]}
                           </p>
-                          <h3
+                          <p
                             className={`font-display text-cream ${
                               project.featured ? 'text-h2' : 'text-h3'
                             }`}
                           >
                             {project.title[locale]}
-                          </h3>
+                          </p>
                         </div>
                       </div>
                     </div>
 
                     <div className="mt-5">
-                      <h3
+                      <h2
                         className={`font-display text-charcoal group-hover:text-forest transition-colors duration-fast ${
                           project.featured ? 'text-h2' : 'text-h3'
                         }`}
                       >
                         {project.title[locale]}
-                      </h3>
+                      </h2>
                       <p className="text-stone text-small mt-1">
                         {project.woodType[locale]}
                       </p>

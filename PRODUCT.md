@@ -51,7 +51,7 @@ A trilingual marketing site (Romanian default, English, German) for Trend Wood C
 
 - **Portfolio** (real projects, with photos in `public/images/portfolio/`): Casa Utu (Utu House), solid-wood stairs, an oak table, a wooden balcony, a resinous-wood fence, solid-wood furniture, and solid-wood cladding.
 - **Testimonial** (real, confirmed by the user): a family from Bucharest, about their staircase: "…an authentic passion for wood. Our staircase is a work of art."
-- **Claim in the copy:** "Transylvanian craftsmanship for over two decades." The tradition is confirmed; the exact length of time is not independently verified.
+- **Experience and founding:** the craftsmen bring over two decades of experience (confirmed by the user); the Trend Wood workshop itself was founded in 2020 ("estd 2020" on the logo). Never present the company as 20+ years old.
 - **Absent:** no press, awards, certifications, prices, or client counts. Do not invent any.
 
 ## Product Principles

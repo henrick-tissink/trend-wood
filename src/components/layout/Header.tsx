@@ -57,7 +57,15 @@ export function Header({ transparent = false, locale = 'ro' }: HeaderProps) {
             : 'bg-cream/95 backdrop-blur-md shadow-sm'
         )}
       >
-        <Container>
+        {/* Scrim keeps nav legible over bright hero photography */}
+        <div
+          aria-hidden="true"
+          className={cn(
+            'pointer-events-none absolute inset-x-0 top-0 -bottom-10 bg-gradient-to-b from-charcoal/60 via-charcoal/30 to-transparent transition-opacity duration-medium ease-smooth',
+            isTransparent ? 'opacity-100' : 'opacity-0'
+          )}
+        />
+        <Container className="relative">
           <nav
             className={cn(
               'flex items-center justify-between transition-all',
@@ -98,7 +106,7 @@ export function Header({ transparent = false, locale = 'ro' }: HeaderProps) {
                       className={cn(
                         'relative text-body transition-colors duration-fast group',
                         isTransparent
-                          ? 'text-cream/90 hover:text-cream'
+                          ? 'text-cream hover:text-cream'
                           : 'text-charcoal hover:text-forest'
                       )}
                     >

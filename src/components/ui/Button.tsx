@@ -1,11 +1,13 @@
 import { cn } from "@/lib/utils";
-import Link from "next/link";
+import { Link } from "@/lib/i18n/routing";
+import type { AppPathname } from "@/lib/i18n/config";
 
 interface ButtonProps {
   children: React.ReactNode;
   variant?: "primary" | "secondary" | "ghost" | "light" | "outline-light";
   size?: "default" | "small" | "large";
-  href?: string;
+  /** Canonical path; rendered in the current locale (e.g. /contact → /de/kontakt). */
+  href?: AppPathname;
   className?: string;
   type?: "button" | "submit" | "reset";
   disabled?: boolean;

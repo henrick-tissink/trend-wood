@@ -79,7 +79,7 @@
     },
     "hero": {
       "title": "Our Story",
-      "subtitle": "Transylvanian craftsmanship for over two decades"
+      "subtitle": "Transylvanian craftsmanship, backed by over two decades of experience"
     },
     "story": {
       "title": "Passion for Wood",
@@ -102,27 +102,33 @@
     "list": {
       "stairs": {
         "title": "Wooden Stairs",
-        "description": "Interior and exterior solid wood stairs, custom designed and crafted."
+        "description": "Interior and exterior solid wood stairs, custom designed and crafted.",
+        "wood": "Solid oak"
       },
       "furniture": {
         "title": "Custom Furniture",
-        "description": "Tables, wardrobes, beds and any furniture piece designed specifically for your space."
+        "description": "Tables, wardrobes, beds and any furniture piece designed specifically for your space.",
+        "wood": "Solid oak"
       },
       "flooring": {
         "title": "Flooring",
-        "description": "Solid wood flooring and parquet, installed with precision for maximum durability."
+        "description": "Solid wood flooring and parquet, installed with precision for maximum durability.",
+        "wood": "Solid wood, parquet"
       },
       "terraces": {
         "title": "Terraces & Balconies",
-        "description": "Solid wood terraces with handrails and solid wood balconies, adapted to your space."
+        "description": "Solid wood terraces with handrails and solid wood balconies, adapted to your space.",
+        "wood": "Resinous wood"
       },
       "restoration": {
         "title": "Restorations",
-        "description": "We bring traditional wooden houses back to life, preserving their character and story. We use both original and new wood according to your vision."
+        "description": "We bring traditional wooden houses back to life, preserving their character and story. We use both original and new wood according to your vision.",
+        "wood": "Resinous wood, original or new"
       },
       "cladding": {
         "title": "Wood Cladding",
-        "description": "Antiqued solid oak wood cladding, customized for your spaces. Finishes according to client requirements."
+        "description": "Antiqued solid oak wood cladding, customized for your spaces. Finishes according to client requirements.",
+        "wood": "Antiqued solid oak"
       }
     },
     "process": {
@@ -145,7 +151,8 @@
           "description": "We install and finish on site."
         }
       }
-    }
+    },
+    "seeProject": "See the project"
   },
   "portfolio": {
     "seo": {

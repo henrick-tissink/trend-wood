@@ -81,7 +81,7 @@ export function ContactForm() {
           id="name"
           {...register('name')}
           className={cn(
-            'w-full px-4 py-3 bg-cream border text-charcoal placeholder:text-stone/50 focus:outline-none focus:ring-2 focus:ring-forest focus:border-transparent transition-all',
+            'w-full px-4 py-3 bg-cream border text-charcoal placeholder:text-stone focus:outline-none focus:ring-2 focus:ring-forest focus:border-transparent transition-all',
             errors.name ? 'border-red-500' : 'border-border'
           )}
           placeholder={t('namePlaceholder')}
@@ -104,7 +104,7 @@ export function ContactForm() {
           id="email"
           {...register('email')}
           className={cn(
-            'w-full px-4 py-3 bg-cream border text-charcoal placeholder:text-stone/50 focus:outline-none focus:ring-2 focus:ring-forest focus:border-transparent transition-all',
+            'w-full px-4 py-3 bg-cream border text-charcoal placeholder:text-stone focus:outline-none focus:ring-2 focus:ring-forest focus:border-transparent transition-all',
             errors.email ? 'border-red-500' : 'border-border'
           )}
           placeholder={t('emailPlaceholder')}
@@ -126,7 +126,7 @@ export function ContactForm() {
           type="tel"
           id="phone"
           {...register('phone')}
-          className="w-full px-4 py-3 bg-cream border border-border text-charcoal placeholder:text-stone/50 focus:outline-none focus:ring-2 focus:ring-forest focus:border-transparent transition-all"
+          className="w-full px-4 py-3 bg-cream border border-border text-charcoal placeholder:text-stone focus:outline-none focus:ring-2 focus:ring-forest focus:border-transparent transition-all"
           placeholder={t('phonePlaceholder')}
         />
       </div>
@@ -144,7 +144,7 @@ export function ContactForm() {
           rows={5}
           {...register('message')}
           className={cn(
-            'w-full px-4 py-3 bg-cream border text-charcoal placeholder:text-stone/50 focus:outline-none focus:ring-2 focus:ring-forest focus:border-transparent transition-all resize-none',
+            'w-full px-4 py-3 bg-cream border text-charcoal placeholder:text-stone focus:outline-none focus:ring-2 focus:ring-forest focus:border-transparent transition-all resize-none',
             errors.message ? 'border-red-500' : 'border-border'
           )}
           placeholder={t('messagePlaceholder')}

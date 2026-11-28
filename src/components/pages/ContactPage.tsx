@@ -211,7 +211,7 @@ export async function ContactPage({ locale }: Props) {
                         <p className="text-stone text-body-lg">
                           {CONTACT.location[locale]}
                         </p>
-                        <p className="text-stone/60 text-small mt-1">
+                        <p className="text-stone text-small mt-1">
                           {locale === 'ro'
                             ? 'Venim la dumneavoastră pentru măsurători'
                             : locale === 'en'

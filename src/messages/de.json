@@ -79,7 +79,7 @@
     },
     "hero": {
       "title": "Unsere Geschichte",
-      "subtitle": "Siebenbürgische Handwerkskunst seit über zwei Jahrzehnten"
+      "subtitle": "Siebenbürgische Handwerkskunst mit über zwei Jahrzehnten Erfahrung"
     },
     "story": {
       "title": "Leidenschaft für Holz",
@@ -102,27 +102,33 @@
     "list": {
       "stairs": {
         "title": "Holztreppen",
-        "description": "Innen- und Außentreppen aus Massivholz, individuell entworfen und gefertigt."
+        "description": "Innen- und Außentreppen aus Massivholz, individuell entworfen und gefertigt.",
+        "wood": "Massiveiche"
       },
       "furniture": {
         "title": "Maßgefertigte Möbel",
-        "description": "Tische, Schränke, Betten und alle Möbelstücke, speziell für Ihren Raum entworfen."
+        "description": "Tische, Schränke, Betten und alle Möbelstücke, speziell für Ihren Raum entworfen.",
+        "wood": "Massiveiche"
       },
       "flooring": {
         "title": "Bodenbeläge",
-        "description": "Massivholzböden und Parkett, mit Präzision verlegt für maximale Haltbarkeit."
+        "description": "Massivholzböden und Parkett, mit Präzision verlegt für maximale Haltbarkeit.",
+        "wood": "Massivholz, Parkett"
       },
       "terraces": {
         "title": "Terrassen & Balkone",
-        "description": "Massivholzterrassen mit Handläufen und Massivholzbalkone, angepasst an Ihren Raum."
+        "description": "Massivholzterrassen mit Handläufen und Massivholzbalkone, angepasst an Ihren Raum.",
+        "wood": "Nadelholz"
       },
       "restoration": {
         "title": "Restaurierungen",
-        "description": "Wir erwecken traditionelle Holzhäuser zu neuem Leben und bewahren dabei ihren Charakter und ihre Geschichte. Wir verwenden sowohl Originalholz als auch neues Holz nach Ihrer Vorstellung."
+        "description": "Wir erwecken traditionelle Holzhäuser zu neuem Leben und bewahren dabei ihren Charakter und ihre Geschichte. Wir verwenden sowohl Originalholz als auch neues Holz nach Ihrer Vorstellung.",
+        "wood": "Nadelholz, original oder neu"
       },
       "cladding": {
         "title": "Holzverkleidung",
-        "description": "Antikisierte Massivholzverkleidung aus Eiche, individuell für Ihre Räume angepasst. Oberflächen nach Kundenwunsch."
+        "description": "Antikisierte Massivholzverkleidung aus Eiche, individuell für Ihre Räume angepasst. Oberflächen nach Kundenwunsch.",
+        "wood": "Antikisierte Massiveiche"
       }
     },
     "process": {
@@ -145,7 +151,8 @@
           "description": "Wir installieren und finalisieren vor Ort."
         }
       }
-    }
+    },
+    "seeProject": "Projekt ansehen"
   },
   "portfolio": {
     "seo": {

@@ -150,7 +150,7 @@ export function Footer({ locale = 'ro' }: FooterProps) {
                     {CONTACT.email}
                   </a>
                 </li>
-                <li className="text-cream/40 flex items-center gap-2 pt-2">
+                <li className="text-cream/60 flex items-center gap-2 pt-2">
                   <svg
                     className="w-4 h-4 shrink-0"
                     fill="none"
@@ -183,10 +183,10 @@ export function Footer({ locale = 'ro' }: FooterProps) {
       <div className="border-t border-cream/10">
         <Container>
           <div className="py-6 flex flex-col sm:flex-row justify-between items-center gap-4">
-            <p className="text-cream/40 text-small">
+            <p className="text-cream/60 text-small">
               &copy; {currentYear} {text.copyright}
             </p>
-            <p className="text-cream/30 text-small">{text.madeWith}</p>
+            <p className="text-cream/60 text-small">{text.madeWith}</p>
           </div>
         </Container>
       </div>

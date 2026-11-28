@@ -1,3 +1,5 @@
+import Image from 'next/image'
+import NextLink from 'next/link'
 import { getTranslations } from 'next-intl/server'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
@@ -14,30 +16,60 @@ export async function ServicesPage({ locale }: Props) {
   const t = await getTranslations({ locale, namespace: 'services' })
   const tCommon = await getTranslations({ locale, namespace: 'common' })
 
-  const services = [
+  const tPortfolio = await getTranslations({ locale, namespace: 'portfolio' })
+
+  // Each service links to the portfolio project that proves it.
+  // Flooring has no project yet, so it renders text-only (no stand-in photo).
+  const portfolioPath = locale === 'ro' ? '/portofoliu' : `/${locale}/portfolio`
+
+  const services: {
+    key: string
+    title: string
+    description: string
+    wood: string
+    project: { slug: string; image: string } | null
+  }[] = [
     {
+      key: 'stairs',
       title: t('list.stairs.title'),
       description: t('list.stairs.description'),
+      wood: t('list.stairs.wood'),
+      project: { slug: 'scari-lemn-masiv', image: '/images/portfolio/scari-lemn-masiv.jpg' },
     },
     {
+      key: 'furniture',
       title: t('list.furniture.title'),
       description: t('list.furniture.description'),
+      wood: t('list.furniture.wood'),
+      project: { slug: 'mobilier-lemn-masiv', image: '/images/portfolio/mobilier-lemn-masiv.jpg' },
     },
     {
+      key: 'flooring',
       title: t('list.flooring.title'),
       description: t('list.flooring.description'),
+      wood: t('list.flooring.wood'),
+      project: null,
     },
     {
+      key: 'terraces',
       title: t('list.terraces.title'),
       description: t('list.terraces.description'),
+      wood: t('list.terraces.wood'),
+      project: { slug: 'balcon-lemn', image: '/images/portfolio/balcon.jpg' },
     },
     {
+      key: 'restoration',
       title: t('list.restoration.title'),
       description: t('list.restoration.description'),
+      wood: t('list.restoration.wood'),
+      project: { slug: 'casa-utu', image: '/images/portfolio/casa-utu.jpg' },
     },
     {
+      key: 'cladding',
       title: t('list.cladding.title'),
       description: t('list.cladding.description'),
+      wood: t('list.cladding.wood'),
+      project: { slug: 'placari-lemn-masiv', image: '/images/portfolio/placari-lemn-masiv.jpg' },
     },
   ]
 
@@ -87,22 +119,82 @@ export async function ServicesPage({ locale }: Props) {
           </Container>
         </section>
 
-        {/* Services List */}
+        {/* Services List: each service shown with the work that proves it */}
         <section className="py-section-lg md:py-section-xl">
           <Container>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
-              {services.map((service, i) => (
-                <FadeIn key={i} delay={i * 0.08}>
-                  <div className="p-8 md:p-10 bg-hover border border-border">
-                    <h3 className="font-display text-h3 text-charcoal mb-5">
+            <div className="space-y-24 md:space-y-32">
+              {services.map((service, i) => {
+                const flip = i % 2 === 1
+                const text = (
+                  <div className="max-w-xl">
+                    <h2 className="font-display text-h2 text-charcoal mb-5 text-balance">
                       {service.title}
-                    </h3>
-                    <p className="text-stone leading-relaxed">
+                    </h2>
+                    <p className="text-stone text-body-lg">
                       {service.description}
                     </p>
+                    <p className="mt-6 text-small text-stone">
+                      <span className="font-medium text-charcoal">
+                        {tPortfolio('project.woodType')}:
+                      </span>{' '}
+                      {service.wood}
+                    </p>
+                    {service.project && (
+                      <NextLink
+                        href={`${portfolioPath}/${service.project.slug}`}
+                        className="group/link mt-8 inline-flex items-center gap-3 py-2 text-body font-medium text-charcoal hover:text-forest transition-colors duration-fast"
+                      >
+                        <span className="border-b border-charcoal/30 group-hover/link:border-forest transition-colors duration-fast">
+                          {t('seeProject')}
+                        </span>
+                        <svg
+                          className="w-4 h-4 transition-transform duration-medium ease-smooth group-hover/link:translate-x-1"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                          aria-hidden="true"
+                        >
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M5 12h14m-6-6 6 6-6 6" />
+                        </svg>
+                      </NextLink>
+                    )}
                   </div>
-                </FadeIn>
-              ))}
+                )
+
+                if (!service.project) {
+                  return (
+                    <FadeIn key={service.key}>
+                      <div className="lg:grid lg:grid-cols-2 lg:gap-20">
+                        <div className={flip ? 'lg:col-start-2' : ''}>{text}</div>
+                      </div>
+                    </FadeIn>
+                  )
+                }
+
+                return (
+                  <FadeIn key={service.key}>
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 items-center">
+                      <NextLink
+                        href={`${portfolioPath}/${service.project.slug}`}
+                        tabIndex={-1}
+                        aria-hidden="true"
+                        className={`group relative block aspect-[4/3] overflow-hidden bg-border ${
+                          flip ? 'lg:order-2' : ''
+                        }`}
+                      >
+                        <Image
+                          src={service.project.image}
+                          alt=""
+                          fill
+                          className="object-cover transition-transform duration-slow ease-smooth group-hover:scale-105"
+                          sizes="(max-width: 1024px) 100vw, 50vw"
+                        />
+                      </NextLink>
+                      <div className={flip ? 'lg:order-1' : ''}>{text}</div>
+                    </div>
+                  </FadeIn>
+                )
+              })}
             </div>
           </Container>
         </section>

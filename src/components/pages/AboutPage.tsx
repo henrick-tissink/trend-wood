@@ -86,8 +86,14 @@ export async function AboutPage({ locale }: Props) {
               <FadeIn delay={0.1} direction="right">
                 <div className="relative aspect-[4/3] lg:aspect-[3/4]">
                   <Image
-                    src="/images/portfolio/scara-emil.jpg"
-                    alt="Wooden stairs - example of work"
+                    src="/images/portfolio/scari-lemn-masiv/02.jpg"
+                    alt={
+                      locale === 'ro'
+                        ? 'Scară din stejar masiv cu trepte rotunjite, realizată de Trend Wood'
+                        : locale === 'en'
+                        ? 'Solid oak staircase with rounded treads, made by Trend Wood'
+                        : 'Massiveichentreppe mit abgerundeten Stufen, gefertigt von Trend Wood'
+                    }
                     fill
                     className="object-cover"
                     sizes="(max-width: 1024px) 100vw, 50vw"
@@ -138,8 +144,14 @@ export async function AboutPage({ locale }: Props) {
               <FadeIn direction="left">
                 <div className="order-2 lg:order-1 relative aspect-[4/3] lg:aspect-[3/4]">
                   <Image
-                    src="/images/portfolio/scara-casa-a.jpg"
-                    alt="Wood detail"
+                    src="/images/portfolio/placari-lemn-masiv/02.jpg"
+                    alt={
+                      locale === 'ro'
+                        ? 'Detaliu de placare din stejar masiv antichizat'
+                        : locale === 'en'
+                        ? 'Close-up of antiqued solid oak cladding'
+                        : 'Nahaufnahme einer Verkleidung aus antikisierter Massiveiche'
+                    }
                     fill
                     className="object-cover"
                     sizes="(max-width: 1024px) 100vw, 50vw"

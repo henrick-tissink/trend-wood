@@ -65,7 +65,7 @@ export function LanguageSwitcher({ locale, variant = 'dark' }: LanguageSwitcherP
                 ? 'text-cream'
                 : 'text-charcoal'
               : variant === 'light'
-              ? 'text-cream/50 hover:text-cream'
+              ? 'text-cream/80 hover:text-cream'
               : 'text-stone hover:text-charcoal'
           )}
         >

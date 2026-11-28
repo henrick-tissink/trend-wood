@@ -79,7 +79,7 @@
     },
     "hero": {
       "title": "Povestea Noastră",
-      "subtitle": "Meșteșug transilvănean de peste două decenii"
+      "subtitle": "Meșteșug transilvănean, cu peste două decenii de experiență în spate"
     },
     "story": {
       "title": "Pasiune pentru Lemn",
@@ -102,27 +102,33 @@
     "list": {
       "stairs": {
         "title": "Scări din Lemn",
-        "description": "Scări interioare și exterioare din lemn masiv, proiectate și executate la comandă."
+        "description": "Scări interioare și exterioare din lemn masiv, proiectate și executate la comandă.",
+        "wood": "Stejar masiv"
       },
       "furniture": {
         "title": "Mobilier la Comandă",
-        "description": "Mese, dulapuri, paturi și orice piesă de mobilier gândită special pentru spațiul dumneavoastră."
+        "description": "Mese, dulapuri, paturi și orice piesă de mobilier gândită special pentru spațiul dumneavoastră.",
+        "wood": "Stejar masiv"
       },
       "flooring": {
         "title": "Pardoseli",
-        "description": "Pardoseli din lemn masiv pentru terase, proiectate și montate cu seriozitate pentru durabilitate maximă."
+        "description": "Pardoseli din lemn masiv pentru terase, proiectate și montate cu seriozitate pentru durabilitate maximă.",
+        "wood": "Lemn masiv, parchet"
       },
       "terraces": {
         "title": "Terase și Balcoane",
-        "description": "Terase din lemn masiv cu mână curentă și balcoane din lemn masiv, adaptate spațiului dumneavoastră."
+        "description": "Terase din lemn masiv cu mână curentă și balcoane din lemn masiv, adaptate spațiului dumneavoastră.",
+        "wood": "Lemn rășinos"
       },
       "restoration": {
         "title": "Restaurări",
-        "description": "Readucem la viață case țărănești din lemn, păstrând caracterul și povestea lor. Folosim atât lemnul original cât și lemn nou, conform viziunii dumneavoastră."
+        "description": "Readucem la viață case țărănești din lemn, păstrând caracterul și povestea lor. Folosim atât lemnul original cât și lemn nou, conform viziunii dumneavoastră.",
+        "wood": "Lemn rășinos, original sau nou"
       },
       "cladding": {
         "title": "Placări din Lemn",
-        "description": "Placări din lemn masiv de stejar antichizat, personalizate pentru spațiile dumneavoastră. Finisaje conform solicitărilor clientului."
+        "description": "Placări din lemn masiv de stejar antichizat, personalizate pentru spațiile dumneavoastră. Finisaje conform solicitărilor clientului.",
+        "wood": "Stejar masiv antichizat"
       }
     },
     "process": {
@@ -145,7 +151,8 @@
           "description": "Instalăm și finisăm la fața locului."
         }
       }
-    }
+    },
+    "seeProject": "Vezi proiectul"
   },
   "portfolio": {
     "seo": {
