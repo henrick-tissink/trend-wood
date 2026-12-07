@@ -190,7 +190,11 @@
       "email": "Email",
       "location": "Locație",
       "hours": "Program",
-      "hoursValue": "Luni - Vineri: 08:00 - 18:00"
+      "hoursValue": "Luni - Vineri: 08:00 - 18:00",
+      "company": "Date firmă",
+      "tradeRegister": "Nr. Registrul Comerțului",
+      "taxId": "CUI",
+      "registeredOffice": "Sediu social"
     }
   },
   "meta": {

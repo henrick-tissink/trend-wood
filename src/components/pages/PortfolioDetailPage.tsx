@@ -340,9 +340,9 @@ const projects: Record<
       de: 'Terrasse mit Holzgeländer, breitem Handlauf und waagerechten Streben. Das Holz ist mit einer Lasur behandelt, die ihm einen warmen, rötlichen Ton verleiht und es dauerhaft vor Witterung und UV-Strahlen schützt. Eine solide, elegante Lösung für Balkon oder Terrasse.',
     },
     woodType: {
-      ro: 'Lemn de cireș',
-      en: 'Cherry wood',
-      de: 'Kirschholz',
+      ro: 'Lemn rășinos, nuanță cireș',
+      en: 'Resinous wood, cherry color',
+      de: 'Nadelholz, Kirschton',
     },
     images: [
       '/images/portfolio/terasa-balustrada/01.jpg',

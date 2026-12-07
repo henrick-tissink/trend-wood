@@ -62,7 +62,7 @@ const projects = [
     slug: 'terasa-balustrada',
     title: { ro: 'Terasă cu balustradă din lemn', en: 'Wooden Terrace with Railing', de: 'Holzterrasse mit Geländer' },
     image: '/images/portfolio/terasa-balustrada/01.jpg',
-    woodType: { ro: 'Lemn de cireș', en: 'Cherry wood', de: 'Kirschholz' },
+    woodType: { ro: 'Lemn rășinos, nuanță cireș', en: 'Resinous wood, cherry color', de: 'Nadelholz, Kirschton' },
   },
   {
     slug: 'mobilier-lemn-masiv',

@@ -44,3 +44,11 @@ export const CONTACT = {
     de: 'Ciolpani, Ilfov, Rumänien',
   },
 } as const;
+
+// Legally required company identification, shown on the contact page
+export const COMPANY = {
+  name: 'SC TREND WOOD CONSULT S.R.L.',
+  tradeRegister: 'J23/56/2020',
+  taxId: 'RO42087828',
+  address: 'Ciolpani, Str. Țigănești nr. 13A, Parter, Camera 1, jud. Ilfov',
+} as const;

@@ -190,7 +190,11 @@
       "email": "E-Mail",
       "location": "Standort",
       "hours": "Öffnungszeiten",
-      "hoursValue": "Montag - Freitag: 08:00 - 18:00"
+      "hoursValue": "Montag - Freitag: 08:00 - 18:00",
+      "company": "Firmenangaben",
+      "tradeRegister": "Handelsregister-Nr.",
+      "taxId": "USt-IdNr. (CUI)",
+      "registeredOffice": "Firmensitz"
     }
   },
   "meta": {

@@ -190,7 +190,11 @@
       "email": "Email",
       "location": "Location",
       "hours": "Hours",
-      "hoursValue": "Monday - Friday: 08:00 - 18:00"
+      "hoursValue": "Monday - Friday: 08:00 - 18:00",
+      "company": "Company details",
+      "tradeRegister": "Trade Register No.",
+      "taxId": "Tax ID (CUI)",
+      "registeredOffice": "Registered office"
     }
   },
   "meta": {
