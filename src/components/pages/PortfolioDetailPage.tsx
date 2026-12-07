@@ -745,3 +745,13 @@ export async function PortfolioDetailPage({ locale, slug }: Props) {
 export function getProjectSlugs() {
   return Object.keys(projects)
 }
+
+export function getProjectMeta(slug: string, locale: Locale) {
+  const project = projects[slug]
+  if (!project) return null
+
+  return {
+    title: project.title[locale],
+    description: project.description[locale],
+  }
+}
