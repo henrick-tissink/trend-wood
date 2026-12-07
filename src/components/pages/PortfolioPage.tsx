@@ -46,6 +46,25 @@ const projects = [
     woodType: { ro: 'Lemn rășinos', en: 'Resinous wood', de: 'Nadelholz' },
   },
   {
+    slug: 'ponton-bangkirai',
+    title: { ro: 'Ponton din lemn de Bangkirai', en: 'Bangkirai Wood Pontoon', de: 'Steg aus Bangkirai-Holz' },
+    image: '/images/portfolio/ponton-bangkirai/01.jpg',
+    woodType: { ro: 'Lemn de Bangkirai', en: 'Bangkirai wood', de: 'Bangkirai-Holz' },
+    featured: true,
+  },
+  {
+    slug: 'masa-stejar-masiv',
+    title: { ro: 'Masă din lemn masiv de stejar', en: 'Solid Oak Wood Table', de: 'Tisch aus massiver Eiche' },
+    image: '/images/portfolio/masa-stejar-masiv/01.jpg',
+    woodType: { ro: 'Stejar masiv', en: 'Solid oak', de: 'Massiveiche' },
+  },
+  {
+    slug: 'terasa-balustrada',
+    title: { ro: 'Terasă cu balustradă din lemn', en: 'Wooden Terrace with Railing', de: 'Holzterrasse mit Geländer' },
+    image: '/images/portfolio/terasa-balustrada/01.jpg',
+    woodType: { ro: 'Lemn de cireș', en: 'Cherry wood', de: 'Kirschholz' },
+  },
+  {
     slug: 'mobilier-lemn-masiv',
     title: { ro: 'Mobilier din lemn masiv', en: 'Solid Wood Furniture', de: 'Massivholzmöbel' },
     image: '/images/portfolio/mobilier-lemn-masiv.jpg',

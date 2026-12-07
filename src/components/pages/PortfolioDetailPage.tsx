@@ -244,6 +244,131 @@ const projects: Record<
       ],
     },
   },
+  'ponton-bangkirai': {
+    title: {
+      ro: 'Ponton din lemn de Bangkirai',
+      en: 'Bangkirai Wood Pontoon',
+      de: 'Steg aus Bangkirai-Holz',
+    },
+    description: {
+      ro: 'Lemn dur și rezistent la umezeală, plăci striate cu aderență bună, pasarelă de acces și iluminare încastrată în podea. Un ponton solid și elegant, cu o culoare caldă care se potrivește perfect cu peisajul lacului.',
+      en: 'Hard, moisture-resistant wood, ribbed boards with good grip, an access walkway and lighting built into the deck. A solid, elegant pontoon whose warm color fits the lake scenery perfectly.',
+      de: 'Hartes, feuchtigkeitsbeständiges Holz, geriffelte Dielen mit gutem Halt, ein Zugangssteg und in den Boden eingelassene Beleuchtung. Eine solide, elegante Anlage, deren warme Farbe perfekt zur Seelandschaft passt.',
+    },
+    woodType: {
+      ro: 'Lemn de Bangkirai',
+      en: 'Bangkirai wood',
+      de: 'Bangkirai-Holz',
+    },
+    images: [
+      '/images/portfolio/ponton-bangkirai/01.jpg',
+      '/images/portfolio/ponton-bangkirai/02.jpg',
+      '/images/portfolio/ponton-bangkirai/03.jpg',
+      '/images/portfolio/ponton-bangkirai/04.jpg',
+      '/images/portfolio/ponton-bangkirai/05.jpg',
+      '/images/portfolio/ponton-bangkirai/06.jpg',
+    ],
+    details: {
+      ro: [
+        'Lemn de Bangkirai, dur și rezistent la umezeală',
+        'Plăci striate cu aderență bună',
+        'Pasarelă de acces și iluminare încastrată în podea',
+      ],
+      en: [
+        'Hard, moisture-resistant Bangkirai wood',
+        'Ribbed boards with good grip',
+        'Access walkway and lighting built into the deck',
+      ],
+      de: [
+        'Hartes, feuchtigkeitsbeständiges Bangkirai-Holz',
+        'Geriffelte Dielen mit gutem Halt',
+        'Zugangssteg und in den Boden eingelassene Beleuchtung',
+      ],
+    },
+  },
+  'masa-stejar-masiv': {
+    title: {
+      ro: 'Masă din lemn masiv de stejar',
+      en: 'Solid Oak Wood Table',
+      de: 'Tisch aus massiver Eiche',
+    },
+    description: {
+      ro: 'Blat din lemn masiv, cu colțuri rotunjite și fibră naturală, pus în valoare de finisaj. Structura de dedesubt are traverse metalice de rigidizare, iar picioarele metalice negre îi dau un aspect modern și stabil. Potrivită pentru terasă sau interior.',
+      en: 'Solid wood top with rounded corners and natural grain, enhanced by the finish. The underside has metal stiffening bars, and the black metal legs give it a modern, stable look. Suitable for a terrace or indoors.',
+      de: 'Massivholzplatte mit abgerundeten Ecken und natürlicher Maserung, die durch das Finish zur Geltung kommt. Auf der Unterseite sorgen Metalltraversen für Steifigkeit, und die schwarzen Metallbeine geben dem Tisch ein modernes, stabiles Aussehen. Für Terrasse oder Innenraum geeignet.',
+    },
+    woodType: {
+      ro: 'Stejar masiv',
+      en: 'Solid oak',
+      de: 'Massiveiche',
+    },
+    images: [
+      '/images/portfolio/masa-stejar-masiv/01.jpg',
+      '/images/portfolio/masa-stejar-masiv/02.jpg',
+      '/images/portfolio/masa-stejar-masiv/03.jpg',
+      '/images/portfolio/masa-stejar-masiv/04.jpg',
+      '/images/portfolio/masa-stejar-masiv/05.jpg',
+      '/images/portfolio/masa-stejar-masiv/06.jpg',
+    ],
+    details: {
+      ro: [
+        'Blat din stejar masiv cu colțuri rotunjite',
+        'Traverse metalice de rigidizare',
+        'Picioare metalice negre',
+      ],
+      en: [
+        'Solid oak top with rounded corners',
+        'Metal stiffening bars',
+        'Black metal legs',
+      ],
+      de: [
+        'Massive Eichenplatte mit abgerundeten Ecken',
+        'Metalltraversen zur Versteifung',
+        'Schwarze Metallbeine',
+      ],
+    },
+  },
+  'terasa-balustrada': {
+    title: {
+      ro: 'Terasă cu balustradă din lemn',
+      en: 'Wooden Terrace with Railing',
+      de: 'Holzterrasse mit Geländer',
+    },
+    description: {
+      ro: 'Terasă cu balustradă din lemn, mână curentă lată și bare orizontale. Lemnul este tratat cu lazură, care îi dă o culoare caldă, roșcată, și îl protejează în timp contra intemperiilor și razelor UV. O soluție solidă și elegantă pentru balcon sau terasă.',
+      en: 'Terrace with a wooden railing with a wide handrail and horizontal bars. The wood is treated with a stain that gives it a warm reddish tone and protects it over time against weather conditions and UV rays. A solid, elegant solution for a balcony or terrace.',
+      de: 'Terrasse mit Holzgeländer, breitem Handlauf und waagerechten Streben. Das Holz ist mit einer Lasur behandelt, die ihm einen warmen, rötlichen Ton verleiht und es dauerhaft vor Witterung und UV-Strahlen schützt. Eine solide, elegante Lösung für Balkon oder Terrasse.',
+    },
+    woodType: {
+      ro: 'Lemn de cireș',
+      en: 'Cherry wood',
+      de: 'Kirschholz',
+    },
+    images: [
+      '/images/portfolio/terasa-balustrada/01.jpg',
+      '/images/portfolio/terasa-balustrada/02.jpg',
+      '/images/portfolio/terasa-balustrada/03.jpg',
+      '/images/portfolio/terasa-balustrada/04.jpg',
+      '/images/portfolio/terasa-balustrada/05.jpg',
+    ],
+    details: {
+      ro: [
+        'Balustradă cu mână curentă lată',
+        'Bare orizontale din lemn',
+        'Lazură cu protecție la intemperii și raze UV',
+      ],
+      en: [
+        'Railing with a wide handrail',
+        'Horizontal wooden bars',
+        'Stain that protects against weather and UV rays',
+      ],
+      de: [
+        'Geländer mit breitem Handlauf',
+        'Waagerechte Holzstreben',
+        'Lasur zum Schutz vor Witterung und UV-Strahlen',
+      ],
+    },
+  },
   'mobilier-lemn-masiv': {
     title: {
       ro: 'Mobilier din lemn masiv',

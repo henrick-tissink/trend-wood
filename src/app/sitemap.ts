@@ -33,7 +33,18 @@ const localizedPaths = {
 } as const
 
 // Portfolio project slugs
-const projectSlugs = ['casa-utu', 'scara-emil', 'masa-stejar', 'balcon-lemn', 'scara-casa-a']
+const projectSlugs = [
+  'casa-utu',
+  'scari-lemn-masiv',
+  'masa-stejar',
+  'balcon-lemn',
+  'gard-lemn-rasinos',
+  'ponton-bangkirai',
+  'masa-stejar-masiv',
+  'terasa-balustrada',
+  'mobilier-lemn-masiv',
+  'placari-lemn-masiv',
+]
 
 // Get locale prefix (Romanian is default, no prefix)
 function getLocalePrefix(locale: string): string {
