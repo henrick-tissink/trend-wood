@@ -34,7 +34,7 @@ export default async function Home({ params }: Props) {
 
       <main>
         {/* Hero Section */}
-        <section className="relative h-screen flex items-center justify-center overflow-hidden">
+        <section className="relative min-h-svh flex items-center justify-center overflow-hidden">
           <div className="absolute inset-0">
             <Image
               src="/images/portfolio/casa-utu.jpg"
@@ -42,37 +42,38 @@ export default async function Home({ params }: Props) {
               fill
               priority
               className="object-cover animate-ken-burns"
-              sizes="100vw"
+              // The photo covers a tall box on phones, so its width follows the height
+              sizes="max(100vw, 178vh)"
             />
           </div>
-          <div className="absolute inset-0 bg-gradient-to-b from-charcoal/30 via-charcoal/40 to-charcoal/70" />
+          <div className="absolute inset-0 bg-gradient-to-b from-charcoal/30 via-charcoal/50 to-charcoal/70" />
 
-          <Container className="relative z-10 text-center">
-            <FadeIn duration={1}>
-              <div className="relative w-[320px] h-[160px] sm:w-[480px] sm:h-[240px] md:w-[600px] md:h-[300px] lg:w-[720px] lg:h-[360px] mx-auto mt-8 md:mt-12 mb-6 md:mb-8">
+          <Container className="relative z-10 text-center pt-24 pb-24 md:pt-28">
+            <FadeIn immediate duration={1}>
+              <div className="relative w-[260px] md:w-[340px] aspect-[2.2] mx-auto mb-4 [@media(max-height:760px)]:hidden">
                 <Image
                   src="/images/logo.png"
                   alt="Trend Wood - Simte Lemnul - estd 2020"
                   fill
-                  className="object-contain"
+                  className="object-cover"
                   priority
                 />
               </div>
             </FadeIn>
 
-            <FadeIn delay={0.3} duration={0.8}>
+            <FadeIn immediate delay={0.3} duration={0.8}>
               <h1 className="font-display font-semibold text-hero text-cream max-w-4xl mx-auto text-balance">
                 {t('hero.title')}
               </h1>
             </FadeIn>
 
-            <FadeIn delay={0.5} duration={0.8}>
-              <p className="mt-8 text-body-lg text-cream/80 max-w-xl mx-auto">
+            <FadeIn immediate delay={0.5} duration={0.8}>
+              <p className="mt-8 text-body-lg text-cream max-w-xl mx-auto">
                 {t('hero.subtitle')}
               </p>
             </FadeIn>
 
-            <FadeIn delay={0.7} duration={0.8}>
+            <FadeIn immediate delay={0.7} duration={0.8}>
               <div className="mt-8 md:mt-10">
                 <Button href="/contact" size="large" variant="primary">
                   {tCommon('getInTouch')}
@@ -81,8 +82,8 @@ export default async function Home({ params }: Props) {
             </FadeIn>
           </Container>
 
-          <div className="absolute bottom-12 left-1/2 -translate-x-1/2">
-            <FadeIn delay={1.2} direction="none">
+          <div className="absolute bottom-8 [@media(max-height:700px)]:hidden left-1/2 -translate-x-1/2">
+            <FadeIn immediate delay={1.2} direction="none">
               <div className="animate-pulse-slow">
                 <svg
                   className="w-6 h-6 text-cream"
@@ -140,8 +141,15 @@ export default async function Home({ params }: Props) {
               </h2>
             </FadeIn>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
               {[
+                {
+                  src: '/images/portfolio/ponton-bangkirai/01.jpg',
+                  title: locale === 'ro' ? 'Ponton din lemn de Bangkirai' : locale === 'en' ? 'Bangkirai Wood Pontoon' : 'Steg aus Bangkirai-Holz',
+                  subtitle: locale === 'ro' ? 'Lemn de Bangkirai' : locale === 'en' ? 'Bangkirai wood' : 'Bangkirai-Holz',
+                  slug: 'ponton-bangkirai',
+                  featured: true,
+                },
                 {
                   src: '/images/portfolio/scari-lemn-masiv.jpg',
                   title: locale === 'ro' ? 'Scări lemn masiv' : locale === 'en' ? 'Solid Wood Stairs' : 'Massivholztreppe',
@@ -164,22 +172,39 @@ export default async function Home({ params }: Props) {
                 // Build href with locale prefix only for non-default locales
                 const localePrefix = locale === 'ro' ? '' : `/${locale}`
                 return (
-                <FadeIn key={i} delay={i * 0.1}>
+                <FadeIn
+                  key={work.slug}
+                  delay={i * 0.1}
+                  className={work.featured ? 'md:col-span-2 lg:col-span-3' : undefined}
+                >
                   <NextLink
                     href={`${localePrefix}${portfolioPath}/${work.slug}`}
-                    className="group relative aspect-[4/3] block overflow-hidden bg-border"
+                    className="group block"
                   >
-                    <Image
-                      src={work.src}
-                      alt={work.title}
-                      fill
-                      className="object-cover transition-transform duration-slow ease-smooth group-hover:scale-105"
-                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-charcoal/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-medium ease-smooth" />
-                    <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-medium ease-smooth">
-                      <p className="text-small text-cream/70 mb-1">{work.subtitle}</p>
-                      <h3 className="font-display text-h3 text-cream">{work.title}</h3>
+                    <div
+                      className={`relative overflow-hidden bg-border ${
+                        work.featured
+                          ? 'aspect-[4/3] md:aspect-[21/9]'
+                          : 'aspect-[4/3]'
+                      }`}
+                    >
+                      <Image
+                        src={work.src}
+                        alt=""
+                        fill
+                        className="object-cover transition-transform duration-slow ease-smooth group-hover:scale-105"
+                        sizes={
+                          work.featured
+                            ? '100vw'
+                            : '(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw'
+                        }
+                      />
+                    </div>
+                    <div className="mt-5">
+                      <h3 className="font-display text-h3 text-charcoal group-hover:text-forest transition-colors duration-fast">
+                        {work.title}
+                      </h3>
+                      <p className="text-stone text-small mt-1">{work.subtitle}</p>
                     </div>
                   </NextLink>
                 </FadeIn>

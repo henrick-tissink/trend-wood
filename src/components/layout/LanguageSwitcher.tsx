@@ -58,14 +58,16 @@ export function LanguageSwitcher({ locale, variant = 'dark' }: LanguageSwitcherP
         <button
           key={loc}
           onClick={() => handleLocaleChange(loc)}
+          aria-current={loc === locale ? 'true' : undefined}
           className={cn(
             'px-2 py-1 text-small font-medium transition-colors duration-fast',
+            variant === 'light' && 'focus-visible:outline-cream',
             loc === locale
               ? variant === 'light'
-                ? 'text-cream'
+                ? 'text-cream underline underline-offset-4'
                 : 'text-charcoal'
               : variant === 'light'
-              ? 'text-cream/80 hover:text-cream'
+              ? 'text-cream hover:text-cream/80'
               : 'text-stone hover:text-charcoal'
           )}
         >

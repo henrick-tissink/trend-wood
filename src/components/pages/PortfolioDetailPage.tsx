@@ -86,16 +86,16 @@ const projects: Record<
       de: 'Massiveiche',
     },
     images: [
-      '/images/portfolio/scari-lemn-masiv/01.jpg',
       '/images/portfolio/scari-lemn-masiv/02.jpg',
       '/images/portfolio/scari-lemn-masiv/03.jpg',
-      '/images/portfolio/scari-lemn-masiv/04.jpg',
       '/images/portfolio/scari-lemn-masiv/05.jpg',
       '/images/portfolio/scari-lemn-masiv/06.jpg',
       '/images/portfolio/scari-lemn-masiv/07.jpg',
       '/images/portfolio/scari-lemn-masiv/08.jpg',
       '/images/portfolio/scari-lemn-masiv/09.jpg',
       '/images/portfolio/scari-lemn-masiv/10.jpg',
+      '/images/portfolio/scari-lemn-masiv/04.jpg',
+      '/images/portfolio/scari-lemn-masiv/01.jpg',
     ],
     details: {
       ro: [
@@ -440,10 +440,7 @@ const projects: Record<
       '/images/portfolio/placari-lemn-masiv/07.jpg',
       '/images/portfolio/placari-lemn-masiv/08.jpg',
       '/images/portfolio/placari-lemn-masiv/09.jpg',
-      '/images/portfolio/placari-lemn-masiv/10.jpg',
       '/images/portfolio/placari-lemn-masiv/11.jpg',
-      '/images/portfolio/placari-lemn-masiv/12.jpg',
-      '/images/portfolio/placari-lemn-masiv/13.jpg',
     ],
     details: {
       ro: [
@@ -518,22 +515,23 @@ export async function PortfolioDetailPage({ locale, slug }: Props) {
               alt={project.title[locale]}
               fill
               className="object-cover animate-ken-burns"
-              sizes="100vw"
+              // The photo covers a tall box on phones, so its width follows the height
+              sizes="max(100vw, 94vh, 800px)"
               priority
             />
           </div>
           <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/40 to-transparent" />
 
           <Container className="relative z-10 pb-16 md:pb-20">
-            <FadeIn>
-              <p className="text-cream/70 text-body mb-3">
-                {project.woodType[locale]}
-              </p>
-            </FadeIn>
-            <FadeIn delay={0.1}>
-              <h1 className="font-display text-hero text-cream max-w-3xl">
+            <FadeIn immediate>
+              <h1 className="font-display text-hero text-cream max-w-3xl text-balance">
                 {project.title[locale]}
               </h1>
+            </FadeIn>
+            <FadeIn immediate delay={0.1}>
+              <p className="text-cream text-body-lg mt-4">
+                {project.woodType[locale]}
+              </p>
             </FadeIn>
           </Container>
         </section>
@@ -548,19 +546,31 @@ export async function PortfolioDetailPage({ locale, slug }: Props) {
                 </h2>
               </FadeIn>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
-                {project.images.map((image, i) => (
-                  <FadeIn key={i} delay={i * 0.1}>
-                    <div className="relative aspect-[4/3] overflow-hidden bg-border">
+                {project.images.map((image, i) => {
+                  // An odd set leads with a full-width photo so the grid closes evenly
+                  const wide = i === 0 && project.images.length % 2 === 1
+                  return (
+                  <FadeIn
+                    key={i}
+                    delay={i * 0.1}
+                    className={wide ? 'md:col-span-2' : undefined}
+                  >
+                    <div
+                      className={`relative aspect-[4/3] overflow-hidden bg-border ${
+                        wide ? 'md:aspect-[2/1]' : ''
+                      }`}
+                    >
                       <Image
                         src={image}
                         alt={`${project.title[locale]} - ${i + 1}`}
                         fill
                         className="object-cover hover:scale-105 transition-transform duration-slow"
-                        sizes="(max-width: 768px) 100vw, 50vw"
+                        sizes={wide ? '100vw' : '(max-width: 768px) 100vw, 50vw'}
                       />
                     </div>
                   </FadeIn>
-                ))}
+                  )
+                })}
               </div>
             </Container>
           </section>
@@ -665,11 +675,11 @@ export async function PortfolioDetailPage({ locale, slug }: Props) {
 
         {/* Project Navigation */}
         <section className="border-t border-border">
-          <div className="grid grid-cols-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2">
             {/* Previous */}
             <NextLink
               href={`${localePrefix}${portfolioPath}/${prev.slug}`}
-              className="group relative py-12 md:py-16 px-6 md:px-12 hover:bg-hover transition-colors duration-medium"
+              className="group relative py-8 sm:py-12 md:py-16 px-6 md:px-12 hover:bg-hover transition-colors duration-medium"
             >
               <div className="max-w-md">
                 <p className="text-small text-stone mb-2 flex items-center gap-2">
@@ -694,7 +704,7 @@ export async function PortfolioDetailPage({ locale, slug }: Props) {
                     : 'Vorheriges Projekt'
                   }
                 </p>
-                <h3 className="font-display text-h3 text-charcoal group-hover:text-forest transition-colors duration-fast">
+                <h3 className="font-display text-h3 text-balance text-charcoal group-hover:text-forest transition-colors duration-fast">
                   {prev.title}
                 </h3>
               </div>
@@ -703,7 +713,7 @@ export async function PortfolioDetailPage({ locale, slug }: Props) {
             {/* Next */}
             <NextLink
               href={`${localePrefix}${portfolioPath}/${next.slug}`}
-              className="group relative py-12 md:py-16 px-6 md:px-12 text-right border-l border-border hover:bg-hover transition-colors duration-medium"
+              className="group relative py-8 sm:py-12 md:py-16 px-6 md:px-12 text-right border-t sm:border-t-0 sm:border-l border-border hover:bg-hover transition-colors duration-medium"
             >
               <div className="max-w-md ml-auto">
                 <p className="text-small text-stone mb-2 flex items-center justify-end gap-2">
@@ -728,7 +738,7 @@ export async function PortfolioDetailPage({ locale, slug }: Props) {
                     />
                   </svg>
                 </p>
-                <h3 className="font-display text-h3 text-charcoal group-hover:text-forest transition-colors duration-fast">
+                <h3 className="font-display text-h3 text-balance text-charcoal group-hover:text-forest transition-colors duration-fast">
                   {next.title}
                 </h3>
               </div>

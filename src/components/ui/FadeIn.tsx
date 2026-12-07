@@ -12,6 +12,8 @@ interface FadeInProps {
   duration?: number;
   distance?: number;
   once?: boolean;
+  /** Reveal on mount instead of on scroll; use for above-the-fold content. */
+  immediate?: boolean;
 }
 
 export function FadeIn({
@@ -22,6 +24,7 @@ export function FadeIn({
   duration: customDuration,
   distance = 30,
   once = true,
+  immediate = false,
 }: FadeInProps) {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once, margin: "-80px" });
@@ -55,7 +58,7 @@ export function FadeIn({
     <motion.div
       ref={ref}
       initial="hidden"
-      animate={isInView ? "visible" : "hidden"}
+      animate={immediate || isInView ? "visible" : "hidden"}
       variants={variants}
       className={className}
     >

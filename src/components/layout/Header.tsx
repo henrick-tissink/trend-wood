@@ -1,7 +1,8 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import Image from 'next/image'
+import { useTranslations } from 'next-intl'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Container } from '@/components/ui/Container'
 import { LanguageSwitcher } from '@/components/layout/LanguageSwitcher'
@@ -19,6 +20,8 @@ interface HeaderProps {
 export function Header({ transparent = false, locale = 'ro' }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
+  const t = useTranslations('common')
 
   const navigation = NAVIGATION[locale] || NAVIGATION.ro
 
@@ -44,7 +47,36 @@ export function Header({ transparent = false, locale = 'ro' }: HeaderProps) {
     }
   }, [mobileMenuOpen])
 
+  // While the mobile menu is open: Esc closes it, the page behind can't take
+  // focus, and growing past the mobile breakpoint dismisses it
+  useEffect(() => {
+    if (!mobileMenuOpen) return
+
+    const page = document.querySelectorAll('main, footer')
+    page.forEach((el) => el.setAttribute('inert', ''))
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      setMobileMenuOpen(false)
+      menuButtonRef.current?.focus()
+    }
+    const desktop = window.matchMedia('(min-width: 768px)')
+    const handleResize = () => {
+      if (desktop.matches) setMobileMenuOpen(false)
+    }
+
+    document.addEventListener('keydown', handleKeyDown)
+    desktop.addEventListener('change', handleResize)
+    return () => {
+      page.forEach((el) => el.removeAttribute('inert'))
+      document.removeEventListener('keydown', handleKeyDown)
+      desktop.removeEventListener('change', handleResize)
+    }
+  }, [mobileMenuOpen])
+
   const isTransparent = transparent && !scrolled
+  // Light-on-dark treatment: over a hero photo, or over the open mobile menu
+  const isLight = isTransparent || mobileMenuOpen
 
   return (
     <>
@@ -52,7 +84,7 @@ export function Header({ transparent = false, locale = 'ro' }: HeaderProps) {
         className={cn(
           'fixed top-0 left-0 right-0 z-50 transition-all',
           scrolled ? 'duration-fast' : 'duration-medium',
-          isTransparent
+          isLight
             ? 'bg-transparent'
             : 'bg-cream/95 backdrop-blur-md shadow-sm'
         )}
@@ -61,8 +93,8 @@ export function Header({ transparent = false, locale = 'ro' }: HeaderProps) {
         <div
           aria-hidden="true"
           className={cn(
-            'pointer-events-none absolute inset-x-0 top-0 -bottom-10 bg-gradient-to-b from-charcoal/60 via-charcoal/30 to-transparent transition-opacity duration-medium ease-smooth',
-            isTransparent ? 'opacity-100' : 'opacity-0'
+            'pointer-events-none absolute inset-x-0 top-0 -bottom-10 bg-gradient-to-b from-charcoal/80 via-charcoal/50 to-transparent transition-opacity duration-medium ease-smooth',
+            isTransparent && !mobileMenuOpen ? 'opacity-100' : 'opacity-0'
           )}
         />
         <Container className="relative">
@@ -90,7 +122,7 @@ export function Header({ transparent = false, locale = 'ro' }: HeaderProps) {
                 fill
                 className={cn(
                   'object-contain transition-all duration-medium',
-                  isTransparent ? '' : 'invert'
+                  isLight ? '' : 'invert'
                 )}
                 priority
               />
@@ -132,31 +164,28 @@ export function Header({ transparent = false, locale = 'ro' }: HeaderProps) {
             <div className="flex items-center gap-4 md:hidden">
               <LanguageSwitcher
                 locale={locale}
-                variant={mobileMenuOpen ? 'light' : isTransparent ? 'light' : 'dark'}
+                variant={isLight ? 'light' : 'dark'}
               />
               <button
+                ref={menuButtonRef}
                 type="button"
                 className={cn(
                   'p-2 transition-colors duration-fast relative z-50',
-                  mobileMenuOpen
-                    ? 'text-cream'
-                    : isTransparent
-                    ? 'text-cream'
+                  isLight
+                    ? 'text-cream focus-visible:outline-cream'
                     : 'text-charcoal'
                 )}
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+                aria-label={mobileMenuOpen ? t('closeMenu') : t('openMenu')}
+                aria-expanded={mobileMenuOpen}
+                aria-controls="mobile-menu"
               >
                 <div className="w-6 h-6 relative">
                   {/* Animated hamburger to X */}
                   <motion.span
                     className={cn(
                       'absolute left-0 w-6 h-[1.5px] rounded-full',
-                      mobileMenuOpen
-                        ? 'bg-cream'
-                        : isTransparent
-                        ? 'bg-cream'
-                        : 'bg-charcoal'
+                      isLight ? 'bg-cream' : 'bg-charcoal'
                     )}
                     initial={false}
                     animate={{
@@ -169,11 +198,7 @@ export function Header({ transparent = false, locale = 'ro' }: HeaderProps) {
                   <motion.span
                     className={cn(
                       'absolute left-0 top-1/2 -translate-y-1/2 w-6 h-[1.5px] rounded-full',
-                      mobileMenuOpen
-                        ? 'bg-cream'
-                        : isTransparent
-                        ? 'bg-cream'
-                        : 'bg-charcoal'
+                      isLight ? 'bg-cream' : 'bg-charcoal'
                     )}
                     initial={false}
                     animate={{
@@ -185,11 +210,7 @@ export function Header({ transparent = false, locale = 'ro' }: HeaderProps) {
                   <motion.span
                     className={cn(
                       'absolute left-0 w-6 h-[1.5px] rounded-full',
-                      mobileMenuOpen
-                        ? 'bg-cream'
-                        : isTransparent
-                        ? 'bg-cream'
-                        : 'bg-charcoal'
+                      isLight ? 'bg-cream' : 'bg-charcoal'
                     )}
                     initial={false}
                     animate={{
@@ -210,6 +231,7 @@ export function Header({ transparent = false, locale = 'ro' }: HeaderProps) {
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
+            id="mobile-menu"
             className="fixed inset-0 z-40 md:hidden bg-charcoal"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -225,7 +247,7 @@ export function Header({ transparent = false, locale = 'ro' }: HeaderProps) {
                       key={item.name}
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -10 }}
+                      exit={{ opacity: 0, y: -10, transition: { duration: duration.fast } }}
                       transition={{
                         duration: duration.default,
                         delay: i * 0.08,
@@ -234,7 +256,7 @@ export function Header({ transparent = false, locale = 'ro' }: HeaderProps) {
                     >
                       <Link
                         href={item.href}
-                        className="block font-display text-h1 text-cream hover:text-cream/70 transition-colors duration-fast"
+                        className="block font-display text-h1 text-cream hover:text-cream/70 focus-visible:outline-cream transition-colors duration-fast"
                         onClick={() => setMobileMenuOpen(false)}
                       >
                         {item.name}
@@ -249,7 +271,7 @@ export function Header({ transparent = false, locale = 'ro' }: HeaderProps) {
                 className="absolute bottom-12 left-0 right-0 flex flex-col items-center gap-3"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
+                exit={{ opacity: 0, transition: { duration: duration.fast } }}
                 transition={{
                   duration: duration.default,
                   delay: 0.4,
@@ -260,7 +282,7 @@ export function Header({ transparent = false, locale = 'ro' }: HeaderProps) {
                   <a
                     key={phone.tel}
                     href={`tel:${phone.tel}`}
-                    className="text-cream/60 hover:text-cream transition-colors duration-fast"
+                    className="text-cream/60 hover:text-cream focus-visible:outline-cream transition-colors duration-fast"
                   >
                     {phone.number} - {phone.name}
                   </a>
